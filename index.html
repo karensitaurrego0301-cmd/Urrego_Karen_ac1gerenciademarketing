@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BOTILITO | Botella reutilizable en WebAR</title>
+
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js">
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+
+:root{
+--color-principal:#2E7D32;
+--color-secundario:#FFFFFF;
+--color-gris:#EEEEEE;
+--color-promocion:#000000;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--color-secundario);
+color:var(--color-principal);
+line-height:1.6;
+}
+
+header{
+background:var(--color-principal);
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header h1{
+font-size:2rem;
+letter-spacing:3px;
+}
+
+main{
+width:min(1100px,92%);
+margin:35px auto;
+}
+
+.producto{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:35px;
+align-items:center;
+}
+
+.visor{
+min-height:500px;
+background:var(--color-gris);
+border-radius:18px;
+overflow:hidden;
+}
+
+model-viewer{
+width:100%;
+height:500px;
+background:var(--color-gris);
+}
+
+.ar-button{
+position:absolute;
+left:50%;
+bottom:20px;
+transform:translateX(-50%);
+border:none;
+border-radius:30px;
+padding:14px 24px;
+background:var(--color-principal);
+color:white;
+font-size:1rem;
+font-weight:bold;
+cursor:pointer;
+}
+
+.informacion h2{
+font-size:2.2rem;
+margin-bottom:15px;
+}
+
+.descripcion{
+margin-bottom:20px;
+font-size:1.05rem;
+}
+
+.beneficios{
+margin:20px 0;
+padding-left:20px;
+}
+
+.precio-anterior{
+text-decoration:line-through;
+color:#666;
+}
+
+.precio-actual{
+font-size:2rem;
+font-weight:bold;
+color:var(--color-promocion);
+margin-bottom:20px;
+}
+
+.cta{
+display:inline-block;
+padding:15px 28px;
+background:var(--color-principal);
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+}
+
+.qr-section{
+margin-top:40px;
+padding:30px;
+background:var(--color-gris);
+border-radius:18px;
+text-align:center;
+}
+
+#qrCode{
+display:flex;
+justify-content:center;
+margin-top:20px;
+}
+
+footer{
+margin-top:40px;
+padding:25px;
+background:var(--color-principal);
+color:white;
+text-align:center;
+}
+
+@media(max-width:800px){
+
+.producto{
+grid-template-columns:1fr;
+}
+
+model-viewer,
+.visor{
+height:400px;
+min-height:400px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>BOTILITO</h1>
+
+<p>Pequeño por fuera, gran cambio por dentro.</p>
+
+</header>
+
+<main>
+
+<section class="producto">
+
+<div class="visor">
+
+<model-viewer
+
+src="modelo.glb"
+
+alt="Botella reutilizable BOTILITO"
+
+ar
+
+ar-modes="webxr scene-viewer quick-look"
+
+ar-placement="floor"
+
+ar-scale="auto"
+
+camera-controls
+
+auto-rotate
+
+shadow-intensity="1.2"
+
+exposure="1"
+
+touch-action="pan-y">
+
+<button class="ar-button" slot="ar-button">
+
+Ver en mi espacio
+
+</button>
+
+</model-viewer>
+
+</div>
+
+<div class="informacion">
+
+<h2>Botella reutilizable BOTILITO</h2>
+
+<p class="descripcion">
+
+Botella reutilizable de acero inoxidable que mantiene las bebidas frías o calientes y ayuda a reducir el uso de botellas plásticas de un solo uso.
+
+</p>
+
+<ul class="beneficios">
+
+<li>Mantiene las bebidas frías y calientes durante horas.</li>
+
+<li>Fabricada en acero inoxidable reutilizable.</li>
+
+<li>Ideal para estudiantes universitarios.</li>
+
+</ul>
+
+<p class="precio-anterior">
+
+Promoción especial
+
+</p>
+
+<p class="precio-actual">
+
+10% de descuento en tu primera compra.
+
+</p>
+
+<a class="cta"
+
+href="#">
+
+¡Adquiere tu BOTILITO!
+</a>
+
+</div>
+
+</section>
+
+<section class="qr-section">
+
+<h2>Explora BOTILITO desde tu celular</h2>
+
+<p>
+
+Escanea el código QR para abrir la experiencia WebAR y visualizar el modelo en realidad aumentada desde un dispositivo compatible.
+
+</p>
+
+<div id="qrCode"></div>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>
+
+BOTILITO · Experiencia comercial WebAR
+
+</p>
+
+<p>
+
+Síguenos en nuestras redes sociales.
+
+</p>
+
+</footer>
+
+<script>
+
+new QRCode(document.getElementById("qrCode"),{
+
+text:window.location.href,
+
+width:180,
+
+height:180,
+
+correctLevel:QRCode.CorrectLevel.H
+
+});
+
+</script>
+
+</body>
+
+</html>
